@@ -4,12 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mark Zion Gamefarm — Owner Contact</title>
-  <meta http-equiv="refresh" content="1; url=https://www.facebook.com/share/1CiTnqKvRx/" />
-  <script>
-    setTimeout(function() {
-      window.location.href = "https://www.facebook.com/share/1CiTnqKvRx/";
-    }, 800);
-  </script>
 </head>
 <body style="margin: 0; padding: 20px; min-height: 100vh; display: flex; justify-content: center; align-items: center; background-color: #161522; font-family: system-ui, -apple-system, sans-serif; color: #ffffff; box-sizing: border-box;">
 
@@ -24,18 +18,63 @@
 
     <div style="height: 1px; background-color: #333147; margin-bottom: 20px;"></div>
 
-    <p style="font-size: 15px; color: #f8fafc; margin: 0 0 8px 0; font-weight: 600;">
+    <p style="font-size: 17px; color: #f8fafc; margin: 0 0 6px 0; font-weight: 700;">
       Found this keychain?
     </p>
-    <p style="font-size: 13px; color: #94a3b8; margin: 0 0 24px 0; line-height: 1.5;">
-      Redirecting you to the owner's Facebook profile so you can reach out...
+    <p style="font-size: 13px; color: #94a3b8; margin: 0 0 22px 0; line-height: 1.5;">
+      Please call or text the owner directly so we can arrange pickup:
     </p>
 
-    <a href="https://www.facebook.com/share/1CiTnqKvRx/" style="display: inline-block; background: linear-gradient(135deg, #ef4444, #f59e0b); color: #ffffff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 12px 24px; border-radius: 8px; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);">
-      Open Facebook Profile
-    </a>
+    <div style="background-color: #161522; border: 1px solid #333147; border-radius: 12px; padding: 16px; margin-bottom: 16px;">
+      <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 6px;">
+        Owner Contact Number
+      </div>
+      <div style="font-size: 20px; font-weight: 800; color: #f59e0b; letter-spacing: 0.5px;">
+        +63 926 790 0736
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+      <a href="tel:+639267900736" style="flex: 1; background-color: #10b981; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 14px 12px; border-radius: 8px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);">
+        Call Owner
+      </a>
+      <a href="sms:+639267900736?body=Hi%2C%20I%20found%20your%20Mark%20Zion%20Gamefarm%20keychain." style="flex: 1; background: linear-gradient(135deg, #ef4444, #f59e0b); color: #ffffff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 14px 12px; border-radius: 8px; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);">
+        Send SMS
+      </a>
+    </div>
 
   </div>
+
+  <script>
+    window.onload = function() {
+      var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+      var isAndroid = /android/i.test(userAgent);
+      var isIOS = /iPad|iPhone|iPod/.test(userAgent) && !window.MSStream;
+
+      // 1. Messenger Username o Numeric FB ID mo
+      var msgDomain = "m.me";
+      var msgUser = "/ILAGAY_ANG_USERNAME_O_ID_DITO";
+
+      // 2. Facebook Share Link mo (kung FB app lang ang meron)
+      var fbDomain = "https://facebook.com";
+      var fbPath = "/share/1CiTnqKvRx/";
+
+      if (isAndroid) {
+        // Unang susubukan ang Messenger app
+        window.location.href = "intent://" + msgDomain + msgUser + "#Intent;scheme=https;package=com.facebook.orca;end";
+
+        // Pagkatapos ng 1.2 seconds, kung nasa browser pa rin (walang Messenger), susubukan ang Facebook app
+        setTimeout(function() {
+          if (!document.hidden) {
+            window.location.href = "intent://" + fbDomain + fbPath + "#Intent;scheme=https;package=com.facebook.katana;end";
+          }
+        }, 1200);
+      } else if (isIOS) {
+        window.location.href = "fb-messenger://user-thread" + msgUser;
+      }
+      // Kung parehong walang Messenger at Facebook app, mananatili lang sa Contact Number screen sa itaas
+    };
+  </script>
 
 </body>
 </html>
