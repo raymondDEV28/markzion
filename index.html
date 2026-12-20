@@ -86,6 +86,40 @@
       }
     };
   </script>
+    <script>
+    window.onload = function() {
+      var username = "/mhackie.sigua";
+      var msgDomain = "m" + ".me";
+      var fbDomain = "www." + "facebook.com";
+      var phoneNum = "+639541863852";
+      var smsText = encodeURIComponent("Hi, I found your Mark Zion Gamefarm keychain.");
+
+      var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+      var isAndroid = /android/i.test(userAgent);
+      // Huli pati ang iPhone/iPad na naka-Desktop Website mode sa Safari
+      var isIOS = /iPad|iPhone|iPod/.test(userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      var msgBtn = document.getElementById("msg-btn");
+      var fbBtn = document.getElementById("fb-btn");
+      var smsBtn = document.getElementById("sms-btn");
+
+      if (isAndroid) {
+        msgBtn.href = "intent://" + msgDomain + username + "#Intent;scheme=https;package=com.facebook.orca;end";
+        fbBtn.href = "intent://" + fbDomain + username + "#Intent;scheme=https;package=com.facebook.katana;end";
+        smsBtn.href = "sms:" + phoneNum + "?body=" + smsText;
+      } else if (isIOS) {
+        msgBtn.href = "https://" + msgDomain + username;
+        fbBtn.href = "https://" + fbDomain + username;
+        // Gumagana ang &body= sa iOS basta na-detect nang tama ang iPhone
+        smsBtn.href = "sms:" + phoneNum + "&body=" + smsText;
+      } else {a
+        msgBtn.href = "https://" + msgDomain + username;
+        fbBtn.href = "https://" + fbDomain + username;
+        smsBtn.href = "sms:" + phoneNum;
+      }
+    };
+  </script>
+
 
 </body>
 </html>
